@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reyland Ramirez — Virtual Assistant Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #152440;
+    --navy-soft: #1e3355;
+    --gold: #c9a84c;
+    --gold-light: #e8c87a;
+    --gold-pale: #f5e9c8;
+    --cream: #faf8f3;
+    --cream-dark: #f0ece0;
+    --text-dark: #0a1628;
+    --text-mid: #2e4470;
+    --text-muted: #6b7a99;
+    --white: #ffffff;
+    --accent-teal: #1a8c7a;
+    --accent-teal-light: #d0f0eb;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10, 22, 40, 0.96);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; color: var(--gold-light);
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: rgba(255,255,255,0.65);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 6rem 2rem 4rem;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.07;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.6) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.6) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-circle {
+    position: absolute; width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+  .hero-content {
+    position: relative; text-align: center; max-width: 780px;
+    animation: fadeUp 0.9s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid rgba(201,168,76,0.4);
+    padding: 0.4rem 1.1rem; border-radius: 2rem; margin-bottom: 1.8rem;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 700; color: var(--white);
+    line-height: 1.1; margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+  .hero-name span { color: var(--gold-light); }
+  .hero-title {
+    font-size: 1.1rem; font-weight: 300; color: rgba(255,255,255,0.65);
+    letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.8rem;
+  }
+  .hero-desc {
+    font-size: 1.05rem; color: rgba(255,255,255,0.72); line-height: 1.8;
+    max-width: 580px; margin: 0 auto 2.5rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 0.85rem 2.2rem; border-radius: 3rem;
+    font-size: 0.9rem; font-weight: 600; letter-spacing: 0.05em;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.35); color: rgba(255,255,255,0.85);
+    padding: 0.85rem 2.2rem; border-radius: 3rem;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--gold-light); color: var(--gold-light); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 3rem; justify-content: center; margin-top: 3.5rem;
+    padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold-light);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.75rem; color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.6rem; display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700;
+    color: var(--text-dark); line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-title.light { color: var(--white); }
+  .section-sub { font-size: 1.05rem; color: var(--text-muted); max-width: 560px; }
+  .divider {
+    width: 48px; height: 3px; background: var(--gold);
+    border-radius: 2px; margin: 1.2rem 0 2.8rem;
+  }
+
+  /* ── ABOUT ── */
+  .about-bg { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: start;
+  }
+  .about-left {}
+  .avatar-ring {
+    width: 180px; height: 180px; border-radius: 50%;
+    border: 3px solid var(--gold);
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 2rem;
+  }
+  .avatar-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 700; color: var(--gold-light);
+  }
+  .contact-row {
+    display: flex; align-items: center; gap: 0.7rem;
+    font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.6rem;
+  }
+  .contact-row strong { color: var(--text-dark); }
+  .contact-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+  .about-right p {
+    font-size: 1.05rem; color: var(--text-mid); line-height: 1.85; margin-bottom: 1.2rem;
+  }
+  .about-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+  .badge {
+    background: var(--cream-dark); color: var(--navy-soft);
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.04em;
+    padding: 0.35rem 0.9rem; border-radius: 2rem;
+    border: 1px solid var(--cream-dark);
+  }
+
+  /* ── SKILLS ── */
+  .skills-bg { background: var(--navy); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 0; }
+  .skill-card {
+    background: var(--navy-mid); border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 1rem; padding: 1.8rem 1.6rem;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: rgba(201,168,76,0.55); transform: translateY(-4px); }
+  .skill-icon {
+    width: 44px; height: 44px; border-radius: 0.6rem;
+    background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.25);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.1rem; font-size: 1.3rem;
+  }
+  .skill-card h3 {
+    font-size: 0.95rem; font-weight: 600; color: var(--gold-light);
+    margin-bottom: 0.8rem; letter-spacing: 0.02em;
+  }
+  .skill-list { list-style: none; }
+  .skill-list li {
+    font-size: 0.85rem; color: rgba(255,255,255,0.62);
+    padding: 0.3rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .skill-list li:last-child { border-bottom: none; }
+  .skill-list li::before {
+    content: ''; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0; opacity: 0.7;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-bg { background: var(--cream); }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 18px; top: 8px; bottom: 8px;
+    width: 2px; background: var(--gold-pale);
+  }
+  .exp-item {
+    display: grid; grid-template-columns: 40px 1fr; gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .exp-dot-col { display: flex; flex-direction: column; align-items: center; }
+  .exp-dot {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--navy); border: 3px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; position: relative; z-index: 1;
+  }
+  .exp-dot span { font-size: 1rem; }
+  .exp-card {
+    background: var(--white); border: 1px solid rgba(10,22,40,0.08);
+    border-radius: 1rem; padding: 1.8rem 2rem;
+    box-shadow: 0 2px 20px rgba(10,22,40,0.04);
+  }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+  .exp-company {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--text-dark);
+  }
+  .exp-period {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
+    color: var(--gold); background: var(--gold-pale);
+    padding: 0.25rem 0.75rem; border-radius: 2rem;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+  .exp-role {
+    font-size: 0.9rem; font-weight: 500; color: var(--text-muted);
+    margin-bottom: 1.2rem; letter-spacing: 0.02em;
+  }
+  .exp-achievements { list-style: none; }
+  .exp-achievements li {
+    font-size: 0.9rem; color: var(--text-mid); line-height: 1.7;
+    padding: 0.45rem 0; border-bottom: 1px solid rgba(10,22,40,0.05);
+    display: flex; gap: 0.8rem; align-items: flex-start;
+  }
+  .exp-achievements li:last-child { border-bottom: none; }
+  .exp-achievements li::before {
+    content: '✓'; color: var(--accent-teal); font-weight: 700;
+    font-size: 0.85rem; flex-shrink: 0; margin-top: 0.1rem;
+  }
+  .exp-metric {
+    display: inline; font-weight: 600; color: var(--navy);
+    background: var(--cream-dark); padding: 0.1rem 0.45rem; border-radius: 0.3rem;
+    font-size: 0.88rem;
+  }
+
+  /* ── TOOLS ── */
+  .tools-bg { background: var(--white); }
+  .tools-grid { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.5rem; }
+  .tool-pill {
+    background: var(--cream); border: 1.5px solid var(--cream-dark);
+    color: var(--text-mid); font-size: 0.85rem; font-weight: 500;
+    padding: 0.55rem 1.2rem; border-radius: 2.5rem;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .tool-pill:hover {
+    border-color: var(--gold); background: var(--gold-pale); color: var(--navy);
+  }
+  .tool-pill .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  .cert-bg { background: var(--cream); }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .cert-card {
+    background: var(--white); border: 1px solid rgba(10,22,40,0.08);
+    border-radius: 1rem; padding: 2rem 1.8rem;
+    border-top: 4px solid var(--gold);
+  }
+  .cert-org {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .cert-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1rem;
+  }
+  .cert-items { list-style: none; }
+  .cert-items li {
+    font-size: 0.87rem; color: var(--text-muted); padding: 0.3rem 0;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .cert-items li::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--navy-soft); flex-shrink: 0;
+  }
+
+  /* ── HIGHLIGHTS MARQUEE ── */
+  .marquee-bg {
+    background: var(--gold); padding: 1.1rem 0; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem; white-space: nowrap;
+    animation: marquee 28s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--navy); flex-shrink: 0; display: flex; align-items: center; gap: 0.8rem;
+  }
+  .marquee-item::after { content: '◆'; opacity: 0.4; font-size: 0.5rem; }
+
+  /* ── CTA ── */
+  .cta-bg { background: var(--navy); }
+  .cta-inner { text-align: center; max-width: 600px; margin: 0 auto; }
+  .cta-inner p { font-size: 1.05rem; color: rgba(255,255,255,0.65); margin-bottom: 2rem; line-height: 1.8; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.82rem; color: rgba(255,255,255,0.35);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-stats { gap: 2rem; }
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.75rem; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Reyland Ramirez</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Available for Full-Time & Long-Term Contracts</span>
+    <h1 class="hero-name">Reyland<br><span>Ramirez</span></h1>
+    <p class="hero-title">Virtual Assistant &nbsp;·&nbsp; Customer Support &nbsp;·&nbsp; Admin Operations</p>
+    <p class="hero-desc">Detail-oriented remote professional with 5+ years of experience delivering efficient admin support, CRM management, and customer success for businesses worldwide.</p>
+    <div class="hero-ctas">
+      <a href="mailto:reylandramirez@gmail.com" class="btn-primary">Hire Me Now</a>
+      <a href="https://jobseekers.ph/reylanddelapenaramirez" class="btn-ghost" target="_blank">View Profile ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div>
+        <span class="stat-num">80+</span>
+        <span class="stat-label">Daily Interactions Managed</span>
+      </div>
+      <div>
+        <span class="stat-num">100%</span>
+        <span class="stat-label">CRM Accuracy Rate</span>
+      </div>
+      <div>
+        <span class="stat-num">4</span>
+        <span class="stat-label">VA Certifications</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bg" aria-hidden="true">
+  <div class="marquee-track" id="marquee-track"></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-bg" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <div class="avatar-ring">
+          <span class="avatar-initials">RR</span>
+        </div>
+        <div class="contact-row"><div class="contact-dot"></div><strong>Location:</strong> Samboan, Cebu, Philippines</div>
+        <div class="contact-row"><div class="contact-dot"></div><strong>Email:</strong> reylandramirez@gmail.com</div>
+        <div class="contact-row"><div class="contact-dot"></div><strong>Phone:</strong> +63 926 763 3243</div>
+        <div class="contact-row"><div class="contact-dot"></div><strong>Profile:</strong> jobseekers.ph/reylanddelapenaramirez</div>
+      </div>
+      <div class="about-right reveal">
+        <span class="section-label">About Me</span>
+        <h2 class="section-title">Your Reliable Remote<br>Operations Partner</h2>
+        <div class="divider"></div>
+        <p>I'm a seasoned Virtual Assistant and Remote Customer Support professional who thrives in fast-paced, high-accountability environments. With over 5 years spanning BPO, operations analytics, and direct customer-facing roles, I bring structure, speed, and accuracy to every task.</p>
+        <p>From handling <strong>60–80 inbound interactions daily</strong> at Teleperformance to generating production intelligence reports at Pentax Ricoh, I consistently deliver results that exceed expectations — on time, every time.</p>
+        <p>Certified through <strong>Pro VA PH</strong> and trained in <strong>GoHighLevel CRM</strong>, I'm equipped with modern VA tools and ready to add immediate value to your business operations.</p>
+        <div class="about-badges">
+          <span class="badge">Reliable</span>
+          <span class="badge">Detail-Oriented</span>
+          <span class="badge">Fast Learner</span>
+          <span class="badge">Tech-Savvy</span>
+          <span class="badge">Full-Time Available</span>
+          <span class="badge">Open to Long-Term</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-bg" id="skills">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Core Competencies</span>
+      <h2 class="section-title light">What I Bring to the Table</h2>
+      <div class="divider" style="background: var(--gold);"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">📬</div>
+        <h3>Customer Support</h3>
+        <ul class="skill-list">
+          <li>Multi-channel (Phone, Email, Chat)</li>
+          <li>First-Contact Resolution</li>
+          <li>Escalation Handling</li>
+          <li>CSAT Improvement</li>
+          <li>60–80 daily interactions</li>
+        </ul>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🗂️</div>
+        <h3>Admin & Operations</h3>
+        <ul class="skill-list">
+          <li>Inbox & Email Management</li>
+          <li>File & Record Organization</li>
+          <li>Workflow Optimization</li>
+          <li>Report Creation & Analysis</li>
+          <li>Scheduling & Coordination</li>
+        </ul>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🔗</div>
+        <h3>CRM & Data</h3>
+        <ul class="skill-list">
+          <li>GoHighLevel CRM</li>
+          <li>Pipeline & Lead Tracking</li>
+          <li>Automation Setup</li>
+          <li>CRM Documentation (100% accuracy)</li>
+          <li>Spreadsheet Reporting</li>
+        </ul>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">💰</div>
+        <h3>Bookkeeping & Finance</h3>
+        <ul class="skill-list">
+          <li>QuickBooks Online (QBO)</li>
+          <li>Xero (Demo-Certified)</li>
+          <li>Basic Bookkeeping</li>
+          <li>Data Entry & Reconciliation</li>
+          <li>Production Reporting</li>
+        </ul>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📱</div>
+        <h3>Social Media & Content</h3>
+        <ul class="skill-list">
+          <li>Social Media Management</li>
+          <li>Canva Design</li>
+          <li>Filmora Video Editing</li>
+          <li>Content Scheduling</li>
+          <li>Engagement Monitoring</li>
+        </ul>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🛠️</div>
+        <h3>Tools & Platforms</h3>
+        <ul class="skill-list">
+          <li>Google Workspace (Docs, Sheets, Drive)</li>
+          <li>Microsoft Office (Excel, Word)</li>
+          <li>Gmail & Outlook</li>
+          <li>Zoom / Google Meet</li>
+          <li>GoHighLevel</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-bg" id="experience">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Work History</span>
+      <h2 class="section-title">Proven Track Record</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline">
+
+      <div class="exp-item reveal">
+        <div class="exp-dot-col">
+          <div class="exp-dot"><span>🏢</span></div>
+        </div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-company">Teleperformance Philippines</span>
+            <span class="exp-period">2020 – 2022</span>
+          </div>
+          <p class="exp-role">Customer Service Representative (Virtual)</p>
+          <ul class="exp-achievements">
+            <li>Managed <span class="exp-metric">60–80</span> inbound customer interactions daily across phone, email, and live chat — consistently meeting first-contact resolution targets.</li>
+            <li>Reduced average handle time through structured call scripts and escalation procedures, supporting team-wide SLA compliance.</li>
+            <li>Achieved <span class="exp-metric">100% accuracy</span> in CRM documentation across all customer interactions — zero discrepancies during quality audits.</li>
+            <li>Contributed to positive CSAT scores as part of a <span class="exp-metric">15+ agent</span> collaborative team throughout the entire tenure.</li>
+            <li>Onboarded and mentored new agents on documentation best practices, cutting ramp-up time by an estimated <span class="exp-metric">20%</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot-col">
+          <div class="exp-dot"><span>💬</span></div>
+        </div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-company">Kudo Support Inc.</span>
+            <span class="exp-period">2014 – 2015</span>
+          </div>
+          <p class="exp-role">Customer Service Representative (Chat Support)</p>
+          <ul class="exp-achievements">
+            <li>Handled <span class="exp-metric">3–5 concurrent</span> live chat conversations simultaneously, resolving complex inquiries with focus on first-reply resolution.</li>
+            <li>Maintained high customer satisfaction by delivering prompt, accurate, and empathetic responses in a high-velocity environment.</li>
+            <li>Consistently hit daily chat volume targets while keeping response times under <span class="exp-metric">60 seconds</span> — exceeding team benchmarks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot-col">
+          <div class="exp-dot"><span>📊</span></div>
+        </div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-company">Pentax Ricoh Imaging Products Philippines</span>
+            <span class="exp-period">2010 – 2012</span>
+          </div>
+          <p class="exp-role">Improvement Analyst — Admin & Operations Support</p>
+          <ul class="exp-achievements">
+            <li>Generated daily and weekly production reports using Microsoft Excel and Word to support accurate management decision-making.</li>
+            <li>Analyzed defect trends across production lines and proposed workflow improvements that measurably reduced repeat errors.</li>
+            <li>Maintained <span class="exp-metric">100% accuracy</span> in production records and filing systems — supporting seamless audit readiness.</li>
+            <li>Coordinated preventive maintenance schedules with cross-functional teams, achieving <span class="exp-metric">zero unplanned downtime</span> within scope.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools-bg" id="tools">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Tech Stack</span>
+      <h2 class="section-title">Tools I Work With</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="tools-grid reveal">
+      <div class="tool-pill"><div class="dot"></div>Microsoft Excel</div>
+      <div class="tool-pill"><div class="dot"></div>Google Sheets</div>
+      <div class="tool-pill"><div class="dot"></div>Gmail</div>
+      <div class="tool-pill"><div class="dot"></div>Outlook</div>
+      <div class="tool-pill"><div class="dot"></div>Google Docs</div>
+      <div class="tool-pill"><div class="dot"></div>Microsoft Word</div>
+      <div class="tool-pill"><div class="dot"></div>Canva</div>
+      <div class="tool-pill"><div class="dot"></div>QuickBooks Online</div>
+      <div class="tool-pill"><div class="dot"></div>Xero (Demo)</div>
+      <div class="tool-pill"><div class="dot"></div>Filmora</div>
+      <div class="tool-pill"><div class="dot"></div>GoHighLevel CRM</div>
+      <div class="tool-pill"><div class="dot"></div>Google Drive</div>
+      <div class="tool-pill"><div class="dot"></div>Zoom</div>
+      <div class="tool-pill"><div class="dot"></div>Google Meet</div>
+      <div class="tool-pill"><div class="dot"></div>CRM Systems</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="cert-bg" id="certifications">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Training & Credentials</span>
+      <h2 class="section-title">Certified & Ready</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <p class="cert-org">Pro VA PH</p>
+        <h3 class="cert-title">Virtual Assistant Professional Training</h3>
+        <ul class="cert-items">
+          <li>Data Entry</li>
+          <li>Email Management</li>
+          <li>Social Media Management</li>
+          <li>Basic Bookkeeping (QBO & Xero)</li>
+        </ul>
+      </div>
+      <div class="cert-card reveal">
+        <p class="cert-org">GoHighLevel Workshop</p>
+        <h3 class="cert-title">CRM & Automation Specialist Training</h3>
+        <ul class="cert-items">
+          <li>CRM Management</li>
+          <li>Pipeline Management</li>
+          <li>Lead Tracking</li>
+          <li>Automation Setup</li>
+        </ul>
+      </div>
+      <div class="cert-card reveal">
+        <p class="cert-org">Center for Industrial Technology and Enterprise</p>
+        <h3 class="cert-title">Electromechanical Technology</h3>
+        <ul class="cert-items">
+          <li>Technical Training (2009–2012)</li>
+          <li>Systems & Process Thinking</li>
+          <li>Data-Driven Operations Foundation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-bg" id="contact">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <span class="section-label" style="display:block; text-align:center; margin-bottom:0.6rem;">Let's Work Together</span>
+      <h2 class="section-title light" style="text-align:center; font-size:2.5rem;">Ready to Add Value<br>to Your Team</h2>
+      <div class="divider" style="margin: 1.2rem auto 2.2rem;"></div>
+      <p>I'm available full-time and open to long-term contracts. Whether you need reliable admin support, responsive customer care, or organized CRM management — I'm ready to start immediately.</p>
+      <div class="hero-ctas">
+        <a href="mailto:reylandramirez@gmail.com" class="btn-primary">Send Me an Email</a>
+        <a href="tel:+639267633243" class="btn-ghost">+63 926 763 3243</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Reyland Ramirez &nbsp;·&nbsp; Virtual Assistant &nbsp;·&nbsp; Samboan, Cebu, Philippines &nbsp;·&nbsp; reylandramirez@gmail.com</p>
+</footer>
+
+<script>
+  // Marquee
+  const items = [
+    'Customer Support','Email Management','CRM Documentation','Data Entry',
+    'Social Media Management','GoHighLevel CRM','Basic Bookkeeping','Admin Operations',
+    'Workflow Optimization','Multi-Channel Communication','Report Creation','Remote Support'
+  ];
+  const track = document.getElementById('marquee-track');
+  const doubled = [...items, ...items];
+  track.innerHTML = doubled.map(t => `<span class="marquee-item">${t}</span>`).join('');
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
